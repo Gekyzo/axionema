@@ -415,7 +415,15 @@ pre {
 .register-tools {
   justify-content: space-between;
 }
-.title,
+.title {
+  margin-bottom: 8px;
+}
+#pageDescription {
+  max-width: 80ch;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0 0 24px;
+}
 .board,
 .panel {
   margin-bottom: 24px;

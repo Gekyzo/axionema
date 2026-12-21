@@ -37,6 +37,7 @@
         </h1>
         <a class="primary" href="#detail">Review feature ↗</a>
       </div>
+      <p id="pageDescription"></p>
       <div class="summary"></div>
       <div>
         <aside id="rail">
@@ -522,6 +523,68 @@
           render();
           window.scrollTo(0, 0);
         };
+      const descriptions = {
+        Requirements: {
+          en: "Review what each feature should do and how to tell whether it meets the agreed criteria. Select a requirement to see its details and status.",
+          es: "Revisa qué debe hacer cada funcionalidad y cómo comprobar si cumple los criterios acordados. Selecciona un requisito para ver sus detalles y su estado.",
+        },
+        Requests: {
+          en: "See what customers have asked for in their own terms. Open a request to compare it with the corresponding requirement.",
+          es: "Consulta las necesidades que han expresado los clientes. Abre una solicitud para compararla con el requisito correspondiente.",
+        },
+        Documents: {
+          en: "Find the YAML definition and executable functional specification (.efs) for each requirement. Open a document to review the rules behind a feature.",
+          es: "Localiza la definición en YAML y la especificación funcional ejecutable (.efs) de cada requisito. Abre un documento para revisar las reglas de la funcionalidad.",
+        },
+        Scenarios: {
+          en: "Walk through examples of how a feature should behave. Each scenario connects a user action to the expected HTTP response and the resulting system state.",
+          es: "Explora ejemplos del comportamiento esperado de cada funcionalidad. Cada escenario relaciona una acción del usuario con la respuesta HTTP prevista y el estado resultante del sistema.",
+        },
+        Glossary: {
+          en: "Look up the terms used in requirements and scenarios so everyone reviewing a feature can work from the same definitions.",
+          es: "Consulta los términos de los requisitos y escenarios para que quienes revisen una funcionalidad compartan las mismas definiciones.",
+        },
+        Traceability: {
+          en: "Follow each requirement through its specification and acceptance criteria to the linked test case and its verification status.",
+          es: "Sigue cada requisito desde su especificación y sus criterios de aceptación hasta el caso de prueba asociado y su estado de verificación.",
+        },
+        Findings: {
+          en: "Review features that still need independent verification. Check the QA notes or see which approval or development step is holding up testing.",
+          es: "Revisa las funcionalidades pendientes de verificación independiente. Consulta las notas de QA o identifica qué paso de aprobación o desarrollo impide realizar las pruebas.",
+        },
+        Implementation: {
+          en: "Check which API endpoint supports each feature and how far development has progressed. Select a feature to review the implementation details.",
+          es: "Consulta qué endpoint de la API corresponde a cada funcionalidad y cómo avanza el desarrollo. Selecciona una funcionalidad para revisar los detalles de implementación.",
+        },
+        "Technical tasks": {
+          en: "See which API changes developers can start and which still need approval. Each task lists the endpoint and the HTTP status code it should return.",
+          es: "Identifica qué cambios en la API pueden empezar los desarrolladores y cuáles requieren aprobación. Cada tarea indica el endpoint y el código HTTP que debe devolver.",
+        },
+        "Test cases": {
+          en: "Review what QA should check for each feature, including the response code and the state the system should be in after the request.",
+          es: "Revisa qué debe comprobar QA en cada funcionalidad, incluido el código de respuesta y el estado esperado del sistema tras la petición.",
+        },
+        Executions: {
+          en: "Check the status of each test and see which tests are waiting for development to finish before QA can run them.",
+          es: "Consulta el estado de cada prueba e identifica cuáles dependen de que termine el desarrollo para que QA pueda ejecutarlas.",
+        },
+        Evidence: {
+          en: "Match each test to the acceptance criterion it checks. See where QA has recorded a result and where evidence is still missing.",
+          es: "Relaciona cada prueba con el criterio de aceptación que comprueba. Consulta dónde ha registrado QA un resultado y dónde faltan evidencias.",
+        },
+        Dashboard: {
+          en: "Get an overview of the project and see which features have passed verification. For each remaining feature, check what needs to happen next.",
+          es: "Consulta el resumen del proyecto y las funcionalidades que han superado la verificación. Identifica el siguiente paso de cada funcionalidad pendiente.",
+        },
+        Progress: {
+          en: "Compare approval, development and QA status side by side to see how far each feature has progressed.",
+          es: "Compara los estados de aprobación, desarrollo y QA para ver cuánto ha avanzado cada funcionalidad.",
+        },
+        "Delivery risks": {
+          en: "Identify features that could delay delivery and see whether they are waiting for approval, implementation or independent verification.",
+          es: "Identifica las funcionalidades que podrían retrasar la entrega y comprueba si están pendientes de aprobación, implementación o verificación independiente.",
+        },
+      };
       function renderPage(es) {
         if (!permission(page)) page = landing[el("profile").value];
         const findings = data.filter((d) => d.qa === "Pending");
@@ -533,6 +596,9 @@
           else link.removeAttribute("aria-current");
         }
         el("crumb").textContent = el("pageTitle").textContent = page;
+        const description = el("pageDescription");
+        description.lang = es ? "es" : "en";
+        description.textContent = descriptions[page][description.lang];
         const home = page === "Requirements";
         for (const area of document.querySelectorAll(
           ".summary,.title a,#requirements,#detail",
