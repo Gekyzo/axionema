@@ -105,13 +105,13 @@ Proposed initial artifact categories:
 | Artifact | Purpose | Proposed format |
 |---|---|---|
 | Requirements | Business needs and objectives | `.yaml` |
-| Functional specifications | Expected system behaviour | `.fs` |
+| Functional specifications | Expected system behaviour | `.efs` |
 | Domain model | Business entities and relationships | `.yaml` |
 | Business rules | Reusable constraints and invariants | `.yaml` |
 | Glossary | Shared business terminology | `.yaml` |
 | Approval records | Stakeholder decisions and approved versions | Structured metadata |
 
-Exact schemas and syntax will be defined separately. FS could become Axionema's dedicated functional specification language, supporting multilingual keywords in a similar manner to Gherkin.
+Exact schemas and syntax will be defined separately. EEFS could become Axionema's dedicated functional specification language, supporting multilingual keywords in a similar manner to Gherkin.
 
 ## 6. Functional lifecycle
 
@@ -185,7 +185,7 @@ A functional specification is ready for publication when its originating require
 
 | Decision | Initial proposal |
 |---|---|
-| Functional specification language | Dedicated multilingual FS language |
+| Functional specification language | Dedicated multilingual EEFS language |
 | Requirements format | YAML |
 | Functional hierarchy | Project → Module → Feature → Use case → Scenario |
 | AI architecture | Multiple specialized capabilities sharing functional knowledge |
@@ -195,3 +195,22 @@ A functional specification is ready for publication when its originating require
 | Segment integration | Shared, versioned functional contracts |
 
 **Client + Functional operates as an autonomous functional knowledge system, not simply as the first stage of a software development pipeline.** It remains active throughout the application's entire lifecycle.
+
+## 12. Decisions and artifacts
+
+EFS (Executable Functional Specification) and `.efs` replace FS. Confirmed requirements: Spanish and English, EFS and YAML review, access for PMs, POs, customers, analysts and developers. Grammar, YAML schemas, FIR/TIR, compilers, technology and test planning are proposals. AI proposes; humans approve; execution is deterministic. QA retains independence and functional completion does not depend on DEV or QA.
+
+- [Requirements](artifacts/requirements.html)
+- [Executable Functional Specification (EFS)](artifacts/efs.html)
+- [Domain model](artifacts/domain.html)
+- [Business rules](artifacts/rules.html)
+- [Glossary](artifacts/glossary.html)
+- [Approval records](artifacts/approvals.html)
+- [Discovery record](artifacts/discovery.html)
+- [Test plan](artifacts/test-plan.html)
+- [Technical bindings](artifacts/bindings.html)
+- [Functional Intermediate Representation (FIR)](artifacts/fir.html)
+- [Test Intermediate Representation (TIR)](artifacts/tir.html)
+- [Execution evidence](artifacts/evidence.html)
+
+[Traceability model](traceability.html)

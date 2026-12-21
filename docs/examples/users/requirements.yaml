@@ -1,0 +1,16 @@
+status: draft
+feature: USR-001
+requirements:
+  - id: FR-001
+    intent: Visitors can register
+    acceptance: [AC-001]
+  - id: FR-002
+    intent: Reject duplicate email ignoring case
+    acceptance: [AC-002]
+  - id: FR-003
+    intent: Password has at least eight characters
+    acceptance: [AC-003]
+  - id: FR-004
+    intent: New account awaits verification
+    acceptance: [AC-001]
+

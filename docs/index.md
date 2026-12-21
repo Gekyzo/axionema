@@ -25,3 +25,19 @@ Documentation is under development. Pages will be added as their content is defi
 ## Interactive demo
 
 [Open the Axionema workspace prototype](demo/) — illustrative requirements, specifications, implementation and independent QA.
+
+## Artifacts
+
+- [Requirements](artifacts/requirements.html)
+- [Executable Functional Specification (EFS)](artifacts/efs.html)
+- [Domain model](artifacts/domain.html)
+- [Business rules](artifacts/rules.html)
+- [Glossary](artifacts/glossary.html)
+- [Approval records](artifacts/approvals.html)
+- [Discovery record](artifacts/discovery.html)
+- [Test plan](artifacts/test-plan.html)
+- [Technical bindings](artifacts/bindings.html)
+- [Functional Intermediate Representation (FIR)](artifacts/fir.html)
+- [Test Intermediate Representation (TIR)](artifacts/tir.html)
+- [Execution evidence](artifacts/evidence.html)
+- [Traceability](traceability.html)
