@@ -1,0 +1,16 @@
+---
+layout: default
+title: Axionema
+---
+
+# Axionema
+
+AI-assisted, behaviour-driven delivery.
+
+Axionema is an early-stage framework for requirements, functional specifications and testing, with the goal of turning stakeholder-approved behaviour into traceable, executable verification against real applications.
+
+## Documentation
+
+Documentation is under development. Pages will be added as their content is defined and reviewed.
+
+[Project repository](https://github.com/Gekyzo/axionema)
