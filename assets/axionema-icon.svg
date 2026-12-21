@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80" role="img" aria-label="Axionema icon">
+<defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#29245f"/><stop offset="1" stop-color="#6653bc"/></linearGradient><linearGradient id="b" x2="1" y2="1"><stop stop-color="#4577a1"/><stop offset="1" stop-color="#123d49"/></linearGradient></defs>
+<path fill="url(#a)" d="M2 77 41 3 59 3 22 77Z"/>
+<path fill="#29245f" d="M41 3 59 3 49 24Z"/>
+<path fill="url(#b)" d="M59 3 98 77 78 77 49 24Z"/>
+<path fill="#193e50" d="M35 77 49 51 65 77Z"/>
+<path fill="#9ab9d4" d="M49 24 59 43 52 54 43 42Z"/>
+<path fill="#5147a1" d="M22 77 34 52 43 42 35 58Z"/>
+</svg>
