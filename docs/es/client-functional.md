@@ -12,17 +12,22 @@ lang: es
 
 ## 1. Propósito
 
-El segmento Cliente + Funcional es la parte autónoma de Axionema responsable de definir, formalizar, mantener y aprobar el comportamiento esperado de un sistema de software.
+El segmento Cliente + Funcional es la **parte autónoma** de Axionema responsable de definir, formalizar, mantener y aprobar el comportamiento esperado de un sistema de software.
 
 Transforma las necesidades de negocio, las expectativas de los usuarios y el conocimiento del dominio en especificaciones funcionales estructuradas, inequívocas, legibles por personas y procesables por máquinas.
 
-Constituye la fuente de verdad funcional para DEV y QA, con independencia de sus tecnologías, frameworks y estrategias de implementación.
+Constituye la **fuente de verdad funcional** para DEV y QA, con independencia de sus tecnologías, frameworks y estrategias de implementación.
 
 - Cliente + Funcional: define qué debe ocurrir.
 - DEV: implementa el comportamiento esperado aprobado.
 - QA: verifica de forma independiente el comportamiento implementado.
 
-DEV y QA consumen la especificación funcional aprobada como contrato funcional compartido. Ninguno puede redefinirla unilateralmente.
+DEV y QA consumen la especificación funcional aprobada como **contrato funcional compartido**. Ninguno puede redefinirla unilateralmente.
+
+
+<div style="margin: 1.5rem 0;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-labelledby="contract-title" style="width:100%;max-width:640px;height:auto;display:block;margin:auto;font-family:system-ui,sans-serif"><title id="contract-title">Contrato funcional compartido</title><defs><marker id="contract-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#64748b"/></marker></defs><g stroke="#64748b" stroke-width="2" fill="none"><path d="M320 52 V75" marker-end="url(#contract-arrow)"/><path d="M320 122 V140 H157 V155 M320 140 H483 V155" marker-end="url(#contract-arrow)"/></g><rect x="160" y="8" width="320" height="44" rx="8" fill="#dbeafe" stroke="#64748b"/><text x="320" y="35" text-anchor="middle" font-size="17" fill="#172554">Cliente + Funcional</text><rect x="160" y="78" width="320" height="44" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="320" y="105" text-anchor="middle" font-size="17" fill="#172554">Especificación aprobada</text><rect x="12" y="158" width="290" height="44" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="157" y="185" text-anchor="middle" font-size="17" fill="#172554">DEV: implementación</text><rect x="338" y="158" width="290" height="44" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="483" y="185" text-anchor="middle" font-size="17" fill="#172554">QA: verificación independiente</text></svg>
+</div>
 
 ## 2. Principios fundamentales
 
@@ -50,6 +55,11 @@ Se proponen tres capas complementarias:
 
 La primera capa aporta la autoridad de negocio. La capa de inteligencia transforma el conocimiento de negocio en definiciones formales. La capa de artefactos conserva dichas definiciones independientemente de las conversaciones individuales o sesiones de IA. La interacción entre capas adyacentes es bidireccional.
 
+
+<div style="margin: 1.5rem 0;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 204" role="img" aria-labelledby="layers-title" style="width:100%;max-width:640px;height:auto;display:block;margin:auto;font-family:system-ui,sans-serif"><title id="layers-title">Capas funcionales</title><defs><marker id="layers-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#64748b"/></marker></defs><g stroke="#64748b" stroke-width="2" fill="none"><path d="M320 52 V69" marker-end="url(#layers-arrow)"/><path d="M320 116 V133" marker-end="url(#layers-arrow)"/></g><rect x="100" y="8" width="440" height="44" rx="8" fill="#dbeafe" stroke="#64748b"/><text x="320" y="35" text-anchor="middle" font-size="17" fill="#172554">Partes interesadas</text><rect x="100" y="72" width="440" height="44" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="320" y="99" text-anchor="middle" font-size="17" fill="#172554">Inteligencia funcional</text><rect x="100" y="136" width="440" height="44" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="320" y="163" text-anchor="middle" font-size="17" fill="#172554">Artefactos funcionales</text></svg>
+</div>
+
 ## 4. Responsabilidades
 
 ### 4.1 Obtención de requisitos
@@ -66,7 +76,7 @@ Jerarquía propuesta:
       - Caso de uso (UC)
         - Comportamiento / Escenario (SCN)
 
-Cada elemento funcional debe tener un identificador estable, su propio ciclo de vida y relaciones explícitas con otros elementos. La jerarquía es un modelo organizativo, no una restricción de las dependencias entre módulos.
+Cada elemento funcional debe tener un **identificador estable**, su propio ciclo de vida y relaciones explícitas con otros elementos. La jerarquía es un modelo organizativo, no una restricción de las dependencias entre módulos.
 
 ### 4.3 Modelado del dominio
 
@@ -86,13 +96,13 @@ Definir qué debe hacer el sistema en determinadas circunstancias, incluyendo:
 - Flujos excepcionales y alternativos.
 - Criterios de aceptación y efectos secundarios relevantes.
 
-La especificación describe el comportamiento observable, no el código fuente subyacente.
+La especificación describe el **comportamiento observable**, no el código fuente subyacente.
 
 ### 4.5 Validación funcional
 
 Antes de la aprobación, los mecanismos de validación asistidos por IA y deterministas deben verificar que las especificaciones sean completas, coherentes, trazables, suficientemente precisas y verificables de forma independiente.
 
-Esto concierne a la calidad de la especificación, no a la corrección de la aplicación implementada, que sigue siendo responsabilidad de QA.
+Esto concierne a la **calidad de la especificación**, no a la corrección de la aplicación implementada, que sigue siendo responsabilidad de QA.
 
 ### 4.6 Aprobación y gestión de cambios
 
@@ -126,9 +136,14 @@ Los esquemas y la sintaxis exactos se definirán por separado. EFS podría conve
 
 Este ciclo se aplica a cada elemento funcional individual. Distintas funcionalidades de un módulo pueden encontrarse simultáneamente en etapas diferentes. Los cambios en especificaciones aprobadas inician una nueva revisión sin invalidar la línea base histórica.
 
+
+<div style="margin: 1.5rem 0;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 396" role="img" aria-labelledby="lifecycle-title" style="width:100%;max-width:640px;height:auto;display:block;margin:auto;font-family:system-ui,sans-serif"><title id="lifecycle-title">Ciclo de vida funcional</title><defs><marker id="lifecycle-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#64748b"/></marker></defs><g stroke="#64748b" stroke-width="2" fill="none"><path d="M320 52 V69" marker-end="url(#lifecycle-arrow)"/><path d="M320 116 V133" marker-end="url(#lifecycle-arrow)"/><path d="M320 180 V197" marker-end="url(#lifecycle-arrow)"/><path d="M320 244 V261" marker-end="url(#lifecycle-arrow)"/><path d="M320 308 V325" marker-end="url(#lifecycle-arrow)"/></g><rect x="100" y="8" width="440" height="44" rx="8" fill="#dbeafe" stroke="#64748b"/><text x="320" y="35" text-anchor="middle" font-size="17" fill="#172554">Descubrimiento</text><rect x="100" y="72" width="440" height="44" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="320" y="99" text-anchor="middle" font-size="17" fill="#172554">Definición</text><rect x="100" y="136" width="440" height="44" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="320" y="163" text-anchor="middle" font-size="17" fill="#172554">Validación</text><rect x="100" y="200" width="440" height="44" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="320" y="227" text-anchor="middle" font-size="17" fill="#172554">Revisión</text><rect x="100" y="264" width="440" height="44" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="320" y="291" text-anchor="middle" font-size="17" fill="#172554">Aprobación</text><rect x="100" y="328" width="440" height="44" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="320" y="355" text-anchor="middle" font-size="17" fill="#172554">Publicación</text></svg>
+</div>
+
 ## 7. Relación con DEV y QA
 
-DEV y QA consumen de forma independiente la misma línea base funcional aprobada. DEV aporta comentarios sobre viabilidad y QA aporta comentarios funcionales. La comunicación es bidireccional, pero la autoridad funcional permanece en Cliente + Funcional.
+DEV y QA consumen de forma independiente la misma **línea base funcional aprobada**. DEV aporta comentarios sobre viabilidad y QA aporta comentarios funcionales. La comunicación es bidireccional, pero la **autoridad funcional** permanece en Cliente + Funcional.
 
 | Operación | Cliente + Funcional | DEV | QA |
 |---|---|---|---|
@@ -157,6 +172,31 @@ La IA no es un mero asistente de documentación.
 | Aprobar la línea base funcional | Autoridad humana |
 
 El segmento debe mantener conocimiento funcional persistente, permitiendo a los agentes de IA razonar sobre todo el sistema y no exclusivamente sobre la funcionalidad que se está tratando.
+
+### 8.1 Evaluación del descubrimiento asistida por IA
+
+**El descubrimiento es una evaluación activa, no una mera transcripción de las declaraciones de las partes interesadas.** El analista funcional de IA debe contrastar continuamente la información nueva con los requisitos, artefactos EFS, modelos del dominio, reglas de negocio, glosario y decisiones previas.
+
+| Dimensión de evaluación | Qué debe investigar la IA |
+|---|---|
+| **Carencias de cobertura** | Actores, casos de uso, flujos alternativos, excepciones, límites y transiciones de estado ausentes. |
+| **Incoherencias** | Requisitos contradictorios, reglas incompatibles y declaraciones contradictorias. |
+| **Ambigüedad** | Términos sin definir, resultados vagos, responsabilidades poco claras y criterios medibles ausentes. |
+| **Supuestos implícitos** | Valores por defecto, permisos, dependencias y restricciones de negocio sin confirmar. |
+| **Trazabilidad y verificabilidad** | Referencias de origen ausentes, resultados no observables y requisitos sin criterios de aceptación verificables. |
+| **Impacto entre funcionalidades** | Conflictos con comportamiento aprobado o dependencias de otros módulos. |
+
+
+<div style="margin: 1.5rem 0;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 332" role="img" aria-labelledby="descubrimiento-title" style="width:100%;max-width:640px;height:auto;display:block;margin:auto;font-family:system-ui,sans-serif"><title id="descubrimiento-title">Evaluación iterativa del descubrimiento</title><defs><marker id="descubrimiento-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#64748b"/></marker></defs><g stroke="#64748b" stroke-width="2" fill="none"><path d="M320 52 V69" marker-end="url(#descubrimiento-arrow)"/><path d="M320 116 V133" marker-end="url(#descubrimiento-arrow)"/><path d="M320 180 V197" marker-end="url(#descubrimiento-arrow)"/><path d="M320 244 V261" marker-end="url(#descubrimiento-arrow)"/></g><rect x="100" y="8" width="440" height="44" rx="8" fill="#dbeafe" stroke="#64748b"/><text x="320" y="35" text-anchor="middle" font-size="17" fill="#172554">Información y conocimiento previo</text><rect x="100" y="72" width="440" height="44" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="320" y="99" text-anchor="middle" font-size="17" fill="#172554">Evaluación IA: carencias y conflictos</text><rect x="100" y="136" width="440" height="44" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="320" y="163" text-anchor="middle" font-size="17" fill="#172554">Hallazgos y preguntas concretas</text><rect x="100" y="200" width="440" height="44" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="320" y="227" text-anchor="middle" font-size="17" fill="#172554">Decisiones humanas y registro actualizado</text><rect x="100" y="264" width="440" height="44" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="320" y="291" text-anchor="middle" font-size="17" fill="#172554">Reevaluar antes de avanzar</text></svg>
+</div>
+
+
+**Flujo de evaluación propuesto:** la IA registra cada hallazgo en el [registro de descubrimiento](artifacts/discovery.html), vinculando las declaraciones de origen y los identificadores de artefactos afectados. Cada hallazgo debe incluir identificador estable, categoría, gravedad, justificación, evidencia, pregunta concreta, responsable y estado de resolución. Se distinguen hechos confirmados, supuestos e hipótesis generadas por IA.
+
+Por ejemplo, si el registro exige un correo único, la IA debe preguntar si se distingue entre mayúsculas y minúsculas, qué ocurre con registros pendientes y cómo se gestionan los intentos duplicados. No debe inventar respuestas.
+
+**Preparación del descubrimiento:** las contradicciones relevantes y decisiones pendientes deben bloquear el avance del alcance afectado hasta resolverse o aplazarse expresamente por una parte interesada autorizada, con justificación registrada. Cada aclaración da lugar a una reevaluación. La IA puede recomendar avanzar, pero **la autoridad de decisión y aprobación sigue siendo humana**. Las comprobaciones deterministas complementan el análisis de IA; ninguna garantiza la completitud. Se evalúa la especificación, no se ejecutan pruebas de QA.
 
 ## 9. Capacidades del portal
 
