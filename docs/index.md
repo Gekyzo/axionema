@@ -13,4 +13,6 @@ Axionema is an early-stage framework for requirements, functional specifications
 
 Documentation is under development. Pages will be added as their content is defined and reviewed.
 
+- [Client + Functional](client-functional.html) — conceptual definition of the functional authority segment.
+
 [Project repository](https://github.com/Gekyzo/axionema)
