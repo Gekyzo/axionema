@@ -26,6 +26,19 @@ Documentation is under development. Pages will be added as their content is defi
 
 [Open the Axionema workspace prototype](demo/) — illustrative requirements, specifications, implementation and independent QA.
 
+Switch the demo role in the header or sidebar to explore the approved prototype permissions. Changes last until reload. The demo simulates permissions in the browser and provides no authentication.
+
+| Profile | Opens on | Available actions |
+| --- | --- | --- |
+| Client | Requirements | Edit requests, review scenarios and approve requirements. Findings are hidden. |
+| Functional analyst | Documents | Edit requests, requirements, documents, scenarios and glossary entries. |
+| Product Owner | Requests | Edit requests, review scenarios and approve requirements. |
+| DEV | Implementation | Check technical tasks and simulate implementation after approval. Requests are hidden. |
+| QA | Test cases | Edit findings, simulate executions after implementation and inspect evidence. Requests are hidden. |
+| Project Manager | Dashboard | Monitor progress and delivery risks with read-only access. |
+
+All profiles can inspect traceability. Findings represent pending verification in this demo. Changes to requirements, YAML or EFS reopen approval and reset implementation and QA. Draft text does not drive simulated tests.
+
 ## Artifacts
 
 - [Requirements](artifacts/requirements.html)

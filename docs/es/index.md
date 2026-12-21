@@ -26,6 +26,19 @@ La documentación está en desarrollo. Se añadirán páginas a medida que se de
 
 [Explorar el prototipo de espacio de trabajo de Axionema](../demo/) — ejemplos de requisitos, especificaciones, implementación y QA independiente.
 
+Cambia el perfil de la demo en la cabecera o la barra lateral para explorar los permisos aprobados para el prototipo. Los cambios duran hasta que recargues la página. La demo simula los permisos en el navegador y no ofrece autenticación.
+
+| Perfil | Página inicial | Acciones disponibles |
+| --- | --- | --- |
+| Cliente | Requisitos | Editar solicitudes, revisar escenarios y aprobar requisitos. Los hallazgos están ocultos. |
+| Analista funcional | Documentos | Editar solicitudes, requisitos, documentos, escenarios y términos del glosario. |
+| Product Owner | Solicitudes | Editar solicitudes, revisar escenarios y aprobar requisitos. |
+| DEV | Implementación | Consultar tareas técnicas y simular la implementación tras la aprobación. Las solicitudes están ocultas. |
+| QA | Casos de prueba | Editar hallazgos, simular ejecuciones tras la implementación y consultar evidencias. Las solicitudes están ocultas. |
+| Jefe de proyecto | Panel | Consultar el progreso y los riesgos de entrega con acceso de solo lectura. |
+
+Todos los perfiles pueden consultar la trazabilidad. En esta demo los hallazgos representan verificaciones pendientes. Los cambios en requisitos, YAML o EFS reabren la aprobación y reinician los estados de implementación y QA. El texto de los borradores no controla las pruebas simuladas.
+
 ## Artefactos
 
 - [Requisitos](artifacts/requirements.html)

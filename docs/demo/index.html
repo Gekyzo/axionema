@@ -1,8 +1,1029 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Axionema | Demo workspace</title><style>:root{--bg:#f6f7fb;--surface:#fff;--text:#172038;--muted:#626d83;--line:#e1e5ef;--brand:#4c54dc;--rail:236px;--nav:#131b2e}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif}header{height:66px;margin-left:var(--rail);background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 38px}a{color:var(--brand)}main{margin-left:var(--rail);padding:32px 38px;max-width:1600px}h1{font-size:28px;letter-spacing:-.8px;margin:0 0 6px}h2{font-size:19px;margin:0 0 10px}h3{font-size:16px;margin:0 0 12px}p{margin:0 0 12px}small,.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0}.card,article{background:white;border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 2px 3px #16275404}.card strong{display:block;font-size:23px;margin-top:12px}.card:nth-child(1) strong{color:#10835e}.card:nth-child(2) strong{color:#4c54dc}.card:nth-child(3) strong{color:#a3600b}.layout{display:block}aside{position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--nav);color:#e5eafa;padding:24px 16px;overflow:auto;display:flex;flex-direction:column;gap:12px}aside h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#91a1c0;margin-top:22px}aside small,aside .muted{color:#aab8d2}aside .brand{font-size:23px;font-weight:750;letter-spacing:-.6px;color:white;margin-bottom:12px}aside .project{border:1px solid #354057;border-radius:9px;padding:12px;color:white}button,select{font:inherit;border:1px solid #dce1ed;background:white;color:var(--text);border-radius:8px;padding:9px 13px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button[aria-pressed=true],button.primary{background:var(--brand);color:white;border-color:var(--brand)}aside button{display:block;width:100%;text-align:left;margin:5px 0;background:transparent;color:#dce5f8;border:0}aside button[aria-pressed=true]{background:#303960;color:white}aside select{width:100%;background:#202a40;color:white;border-color:#354057}aside hr{border:0;border-top:1px solid #354057;width:100%}.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:20px -22px 18px;padding:0 22px 12px;border-bottom:1px solid var(--line)}.tabs button{border:0;background:transparent}.tabs button[aria-pressed=true]{background:#eff1ff;color:var(--brand)}pre{background:#131b2e;color:#e3edf9;padding:18px;border-radius:8px;overflow:auto;white-space:pre-wrap}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line)}th{background:#f6f7fb;color:var(--muted);font-size:12px}.notice{background:#eff1ff;color:#424aa5;padding:10px 14px;border-radius:8px;margin:16px 0;font-size:13px}#status span{display:inline-block;background:#e0f3ed;color:#10835e;padding:4px 10px;border-radius:20px;font-size:12px}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #8295ff;outline-offset:3px}.rail-toggle{display:none}.feature-register{margin-bottom:20px;overflow:auto}.feature-register button{border:0;color:var(--brand);padding:0;background:none;text-align:left}.feature-register tr[data-selected=true]{background:#eff1ff}.register-tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}.register-tools input{font:inherit;border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-width:180px;flex:1}@media(max-width:900px){header,main{margin-left:0}header{padding:0 18px}main{padding:22px 16px}aside{display:none;z-index:5;box-shadow:0 0 0 100vmax #131b2e66}aside.open{display:flex}.rail-toggle{display:inline-block}aside .rail-toggle{align-self:flex-end}}@media(max-width:650px){.grid{grid-template-columns:1fr;gap:10px}.card{padding:15px}.card strong{font-size:20px}article{padding:16px;min-width:0}.tabs{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}td,th{padding:10px 7px}}.header-actions{display:flex;align-items:center;gap:16px}.profile-control{display:flex;align-items:center;gap:8px}.profile-control select{font-weight:600;min-width:130px}.grid .card[data-focus=true]{border:2px solid var(--brand)}@media(max-width:650px){header{height:auto;min-height:66px;flex-wrap:wrap;gap:8px;padding:10px 16px}.header-actions{flex-wrap:wrap;gap:8px}.profile-control select{min-width:100px}}</style></head><body><header><div><button class="rail-toggle" id="openRail" aria-label="Open navigation">☰</button> <small>Customer portal / </small><strong>Workspace</strong></div><div class="header-actions"><a href="../">Documentation</a><label class="profile-control" for="profile"><small>Login as</small><select id="profile"><option value="client">Client</option><option value="functional">Functional analyst</option><option value="po">Product Owner</option><option value="dev">DEV</option><option value="qa">QA</option><option value="pm">Project Manager</option></select></label></div></header><main><small>PROJECT / CUSTOMER PORTAL</small><h1 id="workspaceTitle">Behaviour delivery workspace</h1><p id="profileHint" class="muted" aria-live="polite"></p><p class="muted">From stakeholder intent to independent verification.</p><div class="notice">Concept prototype · All artifacts, approvals and evidence are illustrative. No real tests run.</div><div class="grid"><section class="card"><small>01 / FUNCTIONAL AUTHORITY</small><h2>Client + Functional</h2><p>Define expected behaviour and approve specifications.</p><strong id="functional"></strong></section><section class="card"><small>02 / IMPLEMENTATION</small><h2>DEV</h2><p>Implement approved behaviour without changing its intent.</p><strong id="dev"></strong></section><section class="card"><small>03 / VERIFICATION</small><h2>QA</h2><p>Independently verify behaviour against the application.</p><strong id="qa"></strong></section></div><div class="layout"><aside id="rail"><button class="rail-toggle" id="closeRail">Close navigation</button><div class="brand">◈ AXIONEMA</div><div class="project">Customer portal</div><h3>Workspace</h3><small>Identity management</small><div id="features"></div><hr><small>Review language</small><select id="lang" aria-label="Artifact language"><option value="en">English</option><option value="es">Español</option></select><p class="muted">Language changes artifact descriptions, not traceability IDs.</p></aside><section class="feature-register card"><h2>Feature register</h2><div class="register-tools"><input id="search" type="search" placeholder="Search features…" aria-label="Search features"><select id="filter" aria-label="Approval status"><option value="all">All statuses</option><option value="approved">Approved</option><option value="draft">Awaiting approval</option></select></div><table><thead><tr><th>ID</th><th>Feature</th><th>Functional</th><th>DEV</th><th>QA</th></tr></thead><tbody id="register"></tbody></table></section><article><small id="featureId"></small><h2 id="featureTitle"></h2><p id="description"></p><div id="status"></div><nav class="tabs" aria-label="Artifact views" id="tabs"></nav><section id="panel" aria-live="polite"></section></article></div></main><script>
-const data=[
-{id:'USR-01',title:'Create user',es:'Crear usuario',intent:'A unique email creates a new user.',intentEs:'Un correo único crea un nuevo usuario.',endpoint:'POST /users',expected:201,state:'One new user row exists',stateEs:'Existe una nueva fila de usuario',approved:true,dev:'Implemented',qa:'Illustrative pass'},
-{id:'USR-02',title:'Reject duplicate email',es:'Rechazar correo duplicado',intent:'An existing email must not create another user.',intentEs:'Un correo existente no debe crear otro usuario.',endpoint:'POST /users',expected:409,state:'User count remains unchanged',stateEs:'El número de usuarios no cambia',approved:true,dev:'In progress',qa:'Pending'},
-{id:'USR-03',title:'Deactivate user',es:'Desactivar usuario',intent:'An active user can be deactivated.',intentEs:'Un usuario activo puede desactivarse.',endpoint:'PATCH /users/{id}',expected:200,state:'User status is inactive',stateEs:'El estado del usuario es inactivo',approved:false,dev:'Not started',qa:'Pending'}];
-let selected=0,tab="Overview";const profiles={client:{title:"Client workspace",hint:"Review expected behaviour and simulate stakeholder approval.",views:["Overview","YAML","EFS","Traceability"],start:"Overview",focus:0},functional:{title:"Functional workspace",hint:"Review requirements, functional specifications and acceptance criteria.",views:["Overview","YAML","EFS","Traceability"],start:"EFS",focus:0},dev:{title:"DEV workspace",hint:"Implement the approved functional contract.",views:["Overview","YAML","EFS","DEV","Traceability"],start:"DEV",focus:1},qa:{title:"QA workspace",hint:"Independently verify implemented behaviour against the functional contract.",views:["Overview","YAML","EFS","DEV","QA","Traceability"],start:"QA",focus:2},pm:{title:"Project management workspace",hint:"Monitor functional, implementation and verification progress.",views:["Overview","YAML","EFS","DEV","QA","Traceability"],start:"Overview",focus:-1}};profiles.po={...profiles.client,title:"Product Owner workspace"};const el=id=>document.getElementById(id);function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n}function button(text,active,fn){const b=node('button',text);b.setAttribute('aria-pressed',String(active));b.onclick=fn;return b}function renderRegister(){const q=el('search').value.toLowerCase(),filter=el('filter').value,es=el('lang').value==='es';el('register').replaceChildren();data.forEach((d,i)=>{const title=es?d.es:d.title;if(!(d.id+' '+title).toLowerCase().includes(q)||(filter==='approved'&&!d.approved)||(filter==='draft'&&d.approved))return;const tr=node('tr','');tr.dataset.selected=String(i===selected);[d.id,title,d.approved?'Approved':'Awaiting approval',d.dev,d.qa].forEach((v,j)=>{const td=node('td','');if(j===1){const b=node('button',v);b.onclick=()=>{selected=i;render()};td.append(b)}else td.textContent=v;tr.append(td)});el('register').append(tr)})}function render(){const role=el("profile").value,profile=profiles[role];if(!profile.views.includes(tab))tab=profile.start;el("workspaceTitle").textContent=profile.title;el("profileHint").textContent=profile.hint+" Profile simulation only; not authentication.";document.querySelectorAll(".grid .card").forEach((card,i)=>card.dataset.focus=String(i===profile.focus));renderRegister();const d=data[selected],es=el('lang').value==='es',intent=es?d.intentEs:d.intent,state=es?d.stateEs:d.state;el('functional').textContent=data.filter(x=>x.approved).length+' / '+data.length+' approved';el('dev').textContent=data.filter(x=>x.dev==='Implemented').length+' / '+data.length+' implemented';el('qa').textContent=data.filter(x=>x.qa==='Illustrative pass').length+' / '+data.length+' sample passes';el('features').replaceChildren(...data.map((x,i)=>button(x.id+' · '+(es?x.es:x.title),i===selected,()=>{selected=i;el('rail').classList.remove('open');render()})));el('featureId').textContent=d.id;el('featureTitle').textContent=es?d.es:d.title;el('description').textContent=intent;el('status').replaceChildren(node('span',d.approved?'Approved (demo)':'Awaiting approval'));el('tabs').replaceChildren(...profile.views.map(v=>button(v,v===tab,()=>{tab=v;render()})));const p=el('panel');p.replaceChildren();function pre(s){p.append(node('pre',s))}function heading(s){p.append(node('h3',s))}function para(s){p.append(node('p',s))}if(tab==='Overview'){heading('Stakeholder review');para('Acceptance criterion AC-'+d.id+': '+state);para('Expected API response: HTTP '+d.expected);const b=node('button',d.approved?'Reopen functional review':'Simulate stakeholder approval');b.className='primary';b.onclick=()=>{if(!['client','po'].includes(el('profile').value))return;d.approved=!d.approved;d.dev='Not started';d.qa='Pending';render()};if(['client','po'].includes(role)){p.append(b);para('Changing approval resets downstream demo status. Changes are session-only.')}else para('Stakeholder approval is available in the Client profile.')}if(tab==='YAML'){heading('Proposed requirements format');pre('id: REQ-'+d.id+'\nlocale: '+(es?'es':'en')+'\nintent: '+JSON.stringify(intent)+'\nacceptance:\n  - id: AC-'+d.id+'\n    http_status: '+d.expected+'\n    persistent_state: '+JSON.stringify(state));para('Illustrative YAML; schema not approved.')}if(tab==='EFS'){heading('Proposed functional specification');pre('EFS-'+d.id+'\nRequirement: REQ-'+d.id+'\n\n'+(es?'Dado un estado inicial válido\nCuando se solicita la operación\nEntonces ':'Given a valid initial state\nWhen the operation is requested\nThen ')+intent+'\n'+(es?'Y ':'And ')+state+'\n\nAC-'+d.id+' / HTTP '+d.expected);para('Illustrative EFS syntax; not an approved grammar.')}if(tab==="YAML"||tab==="EFS"){const source=p.querySelector("pre");const editor=node("textarea","");editor.value=source.textContent;editor.rows=12;editor.style.width="100%";editor.setAttribute("aria-label","Artifact source");p.append(editor);const msg=node("p","Draft · session-only review");p.append(msg);const check=node("button","Check structure (demo)");check.onclick=()=>{msg.textContent=editor.value.trim()?"Nonempty source; no parser or semantic validation implemented.":"Empty source";};p.append(check);const review=node("button","Record review (demo)");review.onclick=()=>{msg.textContent="Review recorded for this displayed draft only; not a baseline approval.";};p.append(review);const link=node("a","Artifact catalog and full examples");link.href="../#artifacts";p.append(link);}if(tab==='DEV'){heading('Implementation handoff');para('Source: EFS-'+d.id+' · '+d.endpoint);para('Status: '+d.dev);const b=node('button','Simulate implementation complete');b.disabled=!d.approved||d.dev==='Implemented';b.onclick=()=>{if(el('profile').value!=='dev'||!d.approved)return;d.dev='Implemented';d.qa='Pending';render()};if(role==='dev')p.append(b);else para('Implementation actions are available in the DEV profile.');para('Requires functional approval. No source code is generated.')}if(tab==='QA'){heading('Independent verification');pre('TEST-'+d.id+' → AC-'+d.id+'\nArrange: controlled database fixture\nAct: '+d.endpoint+'\nAssert: HTTP '+d.expected+'\nAssert persistent state: '+state+'\nEvidence: '+d.qa);const b=node('button','Simulate passing verification');b.disabled=!d.approved||d.dev!=='Implemented';b.onclick=()=>{if(el('profile').value!=='qa'||!d.approved||d.dev!=='Implemented')return;d.qa='Illustrative pass';render()};if(role==='qa')p.append(b);else para('Verification actions are available in the QA profile.');para('Simulation only; no API or database is contacted.')}if(tab==='Traceability'){heading('Linked artifacts');const t=node('table','');for(const row of [['Artifact','Reference'],['Requirement','REQ-'+d.id],['Specification','EFS-'+d.id],['Acceptance criterion','AC-'+d.id],['Implementation',d.dev],['Test','TEST-'+d.id],['Evidence',d.qa]]){const tr=node('tr','');row.forEach(s=>tr.append(node(t.rows.length?'td':'th',s)));t.append(tr)}p.append(t)}}el('profile').onchange=()=>{tab=profiles[el('profile').value].start;render()};el('lang').onchange=render;el('search').oninput=renderRegister;el('filter').onchange=renderRegister;el('openRail').onclick=()=>el('rail').classList.add('open');el('closeRail').onclick=()=>el('rail').classList.remove('open');render();
-</script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Axionema | Demo workspace</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <button class="rail-toggle" id="openRail" aria-label="Open navigation">
+          ☰
+        </button>
+        <small>Customer portal / </small
+        ><strong id="crumb">Requirements</strong>
+      </div>
+      <div class="header-actions">
+        <a href="../">Documentation</a
+        ><label class="profile-control" for="profile"
+          ><small>Demo role</small
+          ><select id="profile">
+            <option value="client">Client</option>
+            <option value="functional">Functional analyst</option>
+            <option value="po">Product Owner</option>
+            <option value="dev">DEV</option>
+            <option value="qa">QA</option>
+            <option value="pm">Project Manager</option>
+          </select></label
+        >
+      </div>
+    </header>
+    <main>
+      <div class="title">
+        <h1>
+          <span id="pageTitle">Requirements</span> <span id="total"></span>
+        </h1>
+        <a class="primary" href="#detail">Review feature ↗</a>
+      </div>
+      <div class="summary"></div>
+      <div>
+        <aside id="rail">
+          <button class="rail-toggle" id="closeRail">Close navigation</button>
+          <div class="brand">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="#aab5ff">
+              <path d="M0 24 11 5h9L9 24zm15 0 7-13 10 13z" />
+            </svg>
+            Axionema
+          </div>
+          <div class="project">Customer portal</div>
+          <nav id="menu" aria-label="Project">
+            <h3>Workspace</h3>
+            <button data-page="Requirements">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M13 5h8" />
+                <path d="M13 12h8" />
+                <path d="M13 19h8" />
+                <path d="m3 17 2 2 4-4" />
+                <path d="m3 7 2 2 4-4" /></svg
+              >Requirements</button
+            ><button data-page="Requests">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+                <path
+                  d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
+                /></svg
+              >Requests</button
+            ><button data-page="Documents">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"
+                />
+                <path
+                  d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"
+                />
+                <path
+                  d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"
+                /></svg
+              >Documents</button
+            ><button data-page="Scenarios">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"
+                />
+                <path d="M6.453 15h11.094" />
+                <path d="M8.5 2h7" /></svg
+              >Scenarios</button
+            ><button data-page="Glossary">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 7v14" />
+                <path
+                  d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                /></svg
+              >Glossary
+            </button>
+            <div id="rolePages"></div>
+            <h3>Analysis</h3>
+            <button data-page="Traceability">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3v18" />
+                <path d="M3 12h18" />
+                <rect x="3" y="3" width="18" height="18" rx="2" /></svg
+              >Traceability</button
+            ><button data-page="Findings">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
+                />
+                <path d="M12 9v4" />
+                <path d="M12 17h.01" /></svg
+              >Findings<span id="findingCount"></span>
+            </button>
+          </nav>
+          <details>
+            <summary>Identity management</summary>
+            <div id="features"></div>
+          </details>
+          <label for="lang">Review language</label
+          ><select id="lang" aria-label="Artifact language">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+          <label class="account">
+            <span class="avatar" aria-hidden="true">AM</span>
+            <span>Alex Morgan<small id="accountRole"></small></span>
+            <span aria-hidden="true">•••</span>
+            <select
+              id="accountProfile"
+              aria-label="Switch demo role for Alex Morgan"
+            ></select>
+          </label>
+        </aside>
+        <section id="collection" class="panel" hidden></section>
+        <section id="requirements" class="feature-register board">
+          <div class="register-tools">
+            <label class="search"
+              ><svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 7 7" /></svg
+              ><input
+                id="search"
+                type="search"
+                placeholder="Search features…"
+                aria-label="Search features" /></label
+            ><select id="filter" aria-label="Approval status">
+              <option value="all">All statuses</option>
+              <option value="approved">Approved</option>
+              <option value="draft">Awaiting approval</option>
+            </select>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Feature</th>
+                <th>Functional</th>
+                <th>DEV</th>
+                <th>QA</th>
+              </tr>
+            </thead>
+            <tbody id="register"></tbody>
+          </table>
+        </section>
+        <article class="panel" id="detail" tabindex="-1">
+          <div class="context">
+            <h3 id="workspaceTitle"></h3>
+            <p id="profileHint"></p>
+          </div>
+          <small id="featureId"></small>
+          <h2 id="featureTitle"></h2>
+          <p id="description"></p>
+          <div id="status"></div>
+          <nav class="tabs" aria-label="Artifact views" id="tabs"></nav>
+          <section id="panel" aria-live="polite"></section>
+        </article>
+      </div>
+      <p class="muted">
+        Concept prototype · All artifacts, approvals and evidence are
+        illustrative. No real tests run.
+      </p>
+    </main>
+    <script>
+      const data = [
+        {
+          id: "USR-01",
+          title: "Create user",
+          es: "Crear usuario",
+          intent: "A unique email creates a new user.",
+          intentEs: "Un correo único crea un nuevo usuario.",
+          endpoint: "POST /users",
+          expected: 201,
+          state: "One new user row exists",
+          stateEs: "Existe una nueva fila de usuario",
+          approved: true,
+          dev: "Implemented",
+          qa: "Illustrative pass",
+        },
+        {
+          id: "USR-02",
+          title: "Reject duplicate email",
+          es: "Rechazar correo duplicado",
+          intent: "An existing email must not create another user.",
+          intentEs: "Un correo existente no debe crear otro usuario.",
+          endpoint: "POST /users",
+          expected: 409,
+          state: "User count remains unchanged",
+          stateEs: "El número de usuarios no cambia",
+          approved: true,
+          dev: "In progress",
+          qa: "Pending",
+        },
+        {
+          id: "USR-03",
+          title: "Deactivate user",
+          es: "Desactivar usuario",
+          intent: "An active user can be deactivated.",
+          intentEs: "Un usuario activo puede desactivarse.",
+          endpoint: "PATCH /users/{id}",
+          expected: 200,
+          state: "User status is inactive",
+          stateEs: "El estado del usuario es inactivo",
+          approved: false,
+          dev: "Not started",
+          qa: "Pending",
+        },
+      ];
+      let selected = 0,
+        tab = "Overview";
+      const profiles = {
+        client: {
+          title: "Client workspace",
+          hint: "Review expected behaviour and simulate stakeholder approval.",
+          views: ["Overview", "YAML", "EFS", "Traceability"],
+          start: "Overview",
+          focus: 0,
+        },
+        functional: {
+          title: "Functional workspace",
+          hint: "Review requirements, functional specifications and acceptance criteria.",
+          views: ["Overview", "YAML", "EFS", "Traceability"],
+          start: "EFS",
+          focus: 0,
+        },
+        dev: {
+          title: "DEV workspace",
+          hint: "Implement the approved functional contract.",
+          views: ["Overview", "YAML", "EFS", "DEV", "Traceability"],
+          start: "DEV",
+          focus: 1,
+        },
+        qa: {
+          title: "QA workspace",
+          hint: "Independently verify implemented behaviour against the functional contract.",
+          views: ["Overview", "YAML", "EFS", "DEV", "QA", "Traceability"],
+          start: "QA",
+          focus: 2,
+        },
+        pm: {
+          title: "Project management workspace",
+          hint: "Monitor functional, implementation and verification progress.",
+          views: ["Overview", "YAML", "EFS", "DEV", "QA", "Traceability"],
+          start: "Overview",
+          focus: -1,
+        },
+      };
+      profiles.po = { ...profiles.client, title: "Product Owner workspace" };
+      const el = (id) => document.getElementById(id);
+      function node(tag, text) {
+        const n = document.createElement(tag);
+        n.textContent = text;
+        return n;
+      }
+      function button(text, active, fn) {
+        const b = node("button", text);
+        b.setAttribute("aria-pressed", String(active));
+        b.onclick = fn;
+        return b;
+      }
+      function badge(value) {
+        const n = node("span", value);
+        n.className =
+          "badge " +
+          (["Pending", "Not started"].includes(value)
+            ? "withdrawn"
+            : ["In progress", "Awaiting approval"].includes(value)
+              ? "draft"
+              : "active");
+        return n;
+      }
+
+      const access = {
+        Requirements: {
+          client: "approve",
+          functional: "edit",
+          po: "approve",
+          dev: "read",
+          qa: "read",
+          pm: "read",
+        },
+        Requests: {
+          client: "edit",
+          functional: "edit",
+          po: "edit",
+          pm: "read",
+        },
+        Documents: {
+          client: "read",
+          functional: "edit",
+          po: "read",
+          dev: "read",
+          qa: "read",
+          pm: "read",
+        },
+        Scenarios: {
+          client: "review",
+          functional: "edit",
+          po: "review",
+          dev: "read",
+          qa: "read",
+          pm: "read",
+        },
+        Glossary: {
+          client: "read",
+          functional: "edit",
+          po: "read",
+          dev: "read",
+          qa: "read",
+          pm: "read",
+        },
+        Traceability: {
+          client: "read",
+          functional: "read",
+          po: "read",
+          dev: "read",
+          qa: "read",
+          pm: "read",
+        },
+        Findings: {
+          functional: "read",
+          po: "read",
+          dev: "read",
+          qa: "edit",
+          pm: "read",
+        },
+      };
+      const workspaces = {
+        dev: ["Implementation", "Technical tasks"],
+        qa: ["Test cases", "Executions", "Evidence"],
+        pm: ["Dashboard", "Progress", "Delivery risks"],
+      };
+      const landing = {
+        client: "Requirements",
+        functional: "Documents",
+        po: "Requests",
+        dev: "Implementation",
+        qa: "Test cases",
+        pm: "Dashboard",
+      };
+      const pageIcons = {
+        Implementation:
+          '<path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>',
+        "Technical tasks":
+          '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+        "Test cases":
+          '<path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/>',
+        Executions:
+          '<rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/>',
+        Evidence:
+          '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+        Dashboard:
+          '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+        Progress:
+          '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/>',
+        "Delivery risks":
+          '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+      };
+      for (const [role, pages] of Object.entries(workspaces)) {
+        for (const name of pages) {
+          access[name] = { [role]: "read" };
+          const item = node("button", name);
+          item.dataset.page = name;
+          const icon = document
+            .querySelector('[data-page="Traceability"] svg')
+            .cloneNode(false);
+          icon.innerHTML = pageIcons[name];
+          item.prepend(icon);
+          el("rolePages").append(item);
+        }
+      }
+      function permission(name) {
+        return access[name]?.[el("profile").value];
+      }
+      const glossary = new Map([
+        ["Requirement", "Expected behaviour agreed with stakeholders."],
+        [
+          "EFS",
+          "Executable Functional Specification describing the expected behaviour.",
+        ],
+        [
+          "Acceptance criterion",
+          "An observable condition used to verify a requirement.",
+        ],
+        [
+          "Evidence",
+          "A recorded test result linked to an acceptance criterion.",
+        ],
+      ]);
+      function editField(parent, area, label, value, save) {
+        if (permission(area) !== "edit") return;
+        const edit = node("button", "Edit " + label);
+        edit.onclick = () => {
+          const form = node("form", "");
+          const input = node("textarea", "");
+          input.value = value;
+          input.required = true;
+          input.setAttribute("aria-label", label);
+          const cancel = node("button", "Cancel");
+          cancel.type = "button";
+          cancel.onclick = render;
+          form.append(input, node("button", "Save"), cancel);
+          form.onsubmit = (event) => {
+            event.preventDefault();
+            if (permission(area) !== "edit" || !input.value.trim()) return;
+            if (input.value.trim() !== value) save(input.value.trim());
+            render();
+          };
+          edit.replaceWith(form);
+          input.focus();
+        };
+        parent.append(edit);
+      }
+      function reopen(d) {
+        d.approved = false;
+        d.dev = "Not started";
+        d.qa = "Pending";
+        d.reviews = {};
+      }
+      let page = "Requirements";
+      const links = document.querySelectorAll("#menu button");
+      for (const link of links)
+        link.onclick = () => {
+          if (!permission(link.dataset.page)) return;
+          page = link.dataset.page;
+          el("rail").classList.remove("open");
+          render();
+          window.scrollTo(0, 0);
+        };
+      function renderPage(es) {
+        if (!permission(page)) page = landing[el("profile").value];
+        const findings = data.filter((d) => d.qa === "Pending");
+        el("findingCount").textContent = findings.length;
+        for (const link of links) {
+          link.hidden = !permission(link.dataset.page);
+          if (link.dataset.page === page)
+            link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        }
+        el("crumb").textContent = el("pageTitle").textContent = page;
+        const home = page === "Requirements";
+        for (const area of document.querySelectorAll(
+          ".summary,.title a,#requirements,#detail",
+        ))
+          area.hidden =
+            !home && !(page === "Dashboard" && area.matches(".summary"));
+        const list = el("collection");
+        list.hidden = home;
+        list.replaceChildren();
+        if (home) return;
+        if (page === "Glossary") {
+          for (const [term, definition] of glossary) {
+            const row = node("div", "");
+            row.append(node("h2", term), node("p", definition));
+            editField(row, "Glossary", term, definition, (value) =>
+              glossary.set(term, value),
+            );
+            list.append(row);
+          }
+          el("total").textContent = list.querySelectorAll("h2").length;
+          return;
+        }
+        const items = ["Findings", "Delivery risks"].includes(page)
+          ? findings
+          : data;
+        el("total").textContent = items.length;
+        if (!items.length) list.append(node("p", "No pending verifications."));
+        for (const d of items) {
+          const row = node("div", "");
+          const intent = es ? d.intentEs : d.intent;
+          const state = es ? d.stateEs : d.state;
+          const requestKey = es ? "requestEs" : "request";
+          const request = d[requestKey] ?? intent;
+          const risk = !d.approved
+            ? "Awaiting functional approval"
+            : d.dev !== "Implemented"
+              ? "Implementation incomplete"
+              : "Independent verification pending";
+          const [view, description] = {
+            Implementation: ["DEV", d.endpoint + " · " + d.dev],
+            "Technical tasks": [
+              "DEV",
+              "Implement " +
+                d.endpoint +
+                " → HTTP " +
+                d.expected +
+                " · " +
+                (d.approved ? d.dev : "Blocked pending approval"),
+            ],
+            "Test cases": [
+              "QA",
+              "TEST-" +
+                d.id +
+                " · " +
+                d.endpoint +
+                " → HTTP " +
+                d.expected +
+                " · " +
+                state,
+            ],
+            Executions: [
+              "QA",
+              "TEST-" +
+                d.id +
+                " · " +
+                (d.dev === "Implemented"
+                  ? d.qa
+                  : "Blocked pending implementation"),
+            ],
+            Evidence: [
+              "QA",
+              "TEST-" +
+                d.id +
+                " → AC-" +
+                d.id +
+                " · " +
+                (d.qa === "Pending" ? "No evidence recorded" : d.qa),
+            ],
+            Dashboard: [
+              "Overview",
+              d.qa === "Pending" ? risk : "Verified (demo)",
+            ],
+            Progress: [
+              "Traceability",
+              (d.approved ? "Approved" : "Awaiting approval") +
+                " · " +
+                d.dev +
+                " · " +
+                d.qa,
+            ],
+            "Delivery risks": ["Traceability", risk],
+            Requests: ["Overview", request],
+            Documents: [
+              "YAML",
+              "REQ-" + d.id + " · YAML / EFS-" + d.id + " · .efs",
+            ],
+            Scenarios: [
+              "EFS",
+              intent + " → HTTP " + d.expected + " · " + state,
+            ],
+            Traceability: [
+              "Traceability",
+              "REQ-" +
+                d.id +
+                " → EFS-" +
+                d.id +
+                " → AC-" +
+                d.id +
+                " → TEST-" +
+                d.id +
+                " · " +
+                d.qa,
+            ],
+            Findings: ["Traceability", d.finding ?? risk],
+          }[page];
+          const open = node("button", d.id + " · " + (es ? d.es : d.title));
+          open.onclick = () => {
+            tab = view;
+            showDetail(data.indexOf(d));
+          };
+          row.append(open, node("p", description));
+          if (page === "Requests")
+            editField(
+              row,
+              page,
+              "request",
+              request,
+              (value) => (d[requestKey] = value),
+            );
+          if (page === "Findings")
+            editField(
+              row,
+              page,
+              "finding",
+              description,
+              (value) => (d.finding = value),
+            );
+          list.append(row);
+        }
+      }
+      function showDetail(i) {
+        page = "Requirements";
+        selected = i;
+        el("rail").classList.remove("open");
+        render();
+        el("detail").focus();
+      }
+      function renderRegister() {
+        const q = el("search").value.toLowerCase(),
+          filter = el("filter").value,
+          es = el("lang").value === "es";
+        el("register").replaceChildren();
+        data.forEach((d, i) => {
+          const title = es ? d.es : d.title;
+          if (
+            !(d.id + " " + title).toLowerCase().includes(q) ||
+            (filter === "approved" && !d.approved) ||
+            (filter === "draft" && d.approved)
+          )
+            return;
+          const tr = node("tr", "");
+          tr.dataset.selected = String(i === selected);
+          [
+            d.id,
+            title,
+            d.approved ? "Approved" : "Awaiting approval",
+            d.dev,
+            d.qa,
+          ].forEach((v, j) => {
+            const td = node("td", "");
+            if (j === 1) {
+              const b = node("button", v);
+              b.onclick = () => showDetail(i);
+              td.append(b);
+            } else if (j >= 2) td.append(badge(v));
+            else td.textContent = v;
+            tr.append(td);
+          });
+          el("register").append(tr);
+        });
+        if (!el("register").rows.length) {
+          const cell = el("register").insertRow().insertCell();
+          cell.colSpan = 5;
+          cell.textContent = "No matching features";
+        }
+      }
+      function render() {
+        const role = el("profile").value,
+          profile = profiles[role];
+        if (!profile.views.includes(tab)) tab = profile.start;
+        el("accountProfile").value = role;
+        el("accountRole").textContent = el("profile").selectedOptions[0].text;
+        el("workspaceTitle").textContent = profile.title;
+        el("profileHint").textContent =
+          profile.hint + " Profile simulation only; not authentication.";
+        el("total").textContent = data.length;
+        const metrics = [
+          [
+            "Client + Functional · Approved",
+            "active",
+            data.filter((x) => x.approved).length,
+          ],
+          [
+            "DEV · Implemented",
+            "development",
+            data.filter((x) => x.dev === "Implemented").length,
+          ],
+          [
+            "QA · Sample passes",
+            "draft",
+            data.filter((x) => x.qa === "Illustrative pass").length,
+          ],
+        ];
+        document.querySelector(".summary").replaceChildren(
+          ...metrics.map(([label, style, count], i) => {
+            const card = node("section", "");
+            card.className = style;
+            card.dataset.focus = String(i === profile.focus);
+            const percent = Math.round((count / data.length) * 100);
+            card.innerHTML = `<div><span>${label}</span><strong>${count}</strong></div><div class="ring">${percent}%<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle cx="22" cy="22" r="19" pathLength="100" stroke-dasharray="${percent} 100"/></svg></div>`;
+            return card;
+          }),
+        );
+        renderRegister();
+        const d = data[selected],
+          es = el("lang").value === "es",
+          intent = es ? d.intentEs : d.intent,
+          state = es ? d.stateEs : d.state;
+        renderPage(es);
+        el("features").replaceChildren(
+          ...data.map((x, i) =>
+            button(x.id + " · " + (es ? x.es : x.title), i === selected, () =>
+              showDetail(i),
+            ),
+          ),
+        );
+        el("featureId").textContent = d.id;
+        el("featureTitle").textContent = es ? d.es : d.title;
+        el("description").textContent = intent;
+        el("status").replaceChildren(
+          badge(d.approved ? "Approved (demo)" : "Awaiting approval"),
+        );
+        el("tabs").replaceChildren(
+          ...profile.views.map((v) =>
+            button(v, v === tab, () => {
+              tab = v;
+              render();
+            }),
+          ),
+        );
+        const p = el("panel");
+        p.replaceChildren();
+        function pre(s) {
+          p.append(node("pre", s));
+        }
+        function heading(s) {
+          p.append(node("h3", s));
+        }
+        function para(s) {
+          p.append(node("p", s));
+        }
+        if (tab === "Overview") {
+          heading("Stakeholder review");
+          para("Acceptance criterion AC-" + d.id + ": " + state);
+          para("Expected API response: HTTP " + d.expected);
+          const b = node(
+            "button",
+            d.approved
+              ? "Reopen functional review"
+              : "Simulate stakeholder approval",
+          );
+          b.className = "primary";
+          b.onclick = () => {
+            if (permission("Requirements") !== "approve") return;
+            d.approved = !d.approved;
+            d.dev = "Not started";
+            d.qa = "Pending";
+            render();
+          };
+          if (permission("Requirements") === "approve") {
+            p.append(b);
+            para(
+              "Changing approval resets downstream demo status. Changes are session-only.",
+            );
+          } else
+            para(
+              "Stakeholder approval is available to Client and Product Owner.",
+            );
+          if (permission("Requirements") === "edit") {
+            para(
+              "Changing the requirement clears related YAML and EFS drafts, reopens approval and resets implementation and QA.",
+            );
+            editField(p, "Requirements", "requirement", intent, (value) => {
+              d[es ? "intentEs" : "intent"] = value;
+              d.drafts = {};
+              reopen(d);
+            });
+          }
+        }
+        if (tab === "YAML") {
+          heading("Proposed requirements format");
+          pre(
+            "id: REQ-" +
+              d.id +
+              "\nlocale: " +
+              (es ? "es" : "en") +
+              "\nintent: " +
+              JSON.stringify(intent) +
+              "\nacceptance:\n  - id: AC-" +
+              d.id +
+              "\n    http_status: " +
+              d.expected +
+              "\n    persistent_state: " +
+              JSON.stringify(state),
+          );
+          para("Illustrative YAML; schema not approved.");
+        }
+        if (tab === "EFS") {
+          heading("Proposed functional specification");
+          pre(
+            "EFS-" +
+              d.id +
+              "\nRequirement: REQ-" +
+              d.id +
+              "\n\n" +
+              (es
+                ? "Dado un estado inicial válido\nCuando se solicita la operación\nEntonces "
+                : "Given a valid initial state\nWhen the operation is requested\nThen ") +
+              intent +
+              "\n" +
+              (es ? "Y " : "And ") +
+              state +
+              "\n\nAC-" +
+              d.id +
+              " / HTTP " +
+              d.expected,
+          );
+          para("Illustrative EFS syntax; not an approved grammar.");
+        }
+        if (tab === "YAML" || tab === "EFS") {
+          const source = p.querySelector("pre");
+          const area = tab === "EFS" ? "Scenarios" : "Documents";
+          const key = tab + el("lang").value;
+          d.drafts ??= {};
+          d.reviews ??= {};
+          source.textContent = d.drafts[key] ?? source.textContent;
+          if (permission(area) === "edit") {
+            const editor = node("textarea", "");
+            editor.value = source.textContent;
+            editor.rows = 12;
+            editor.style.width = "100%";
+            editor.setAttribute("aria-label", "Artifact source");
+            p.append(editor);
+            const msg = node("p", "Draft · session-only review");
+            p.append(msg);
+            const check = node("button", "Check structure (demo)");
+            check.onclick = () => {
+              msg.textContent = editor.value.trim()
+                ? "Nonempty source; no parser or semantic validation implemented."
+                : "Empty source";
+            };
+            p.append(check);
+            const save = node("button", "Save draft");
+            save.onclick = () => {
+              if (permission(area) !== "edit") return;
+              if (!editor.value.trim()) {
+                msg.textContent = "Empty source";
+                return;
+              }
+              if (editor.value !== source.textContent) {
+                d.drafts[key] = editor.value;
+                reopen(d);
+                render();
+              }
+            };
+            p.append(save);
+            para(
+              "Changes reopen approval and reset implementation and QA. Drafts are illustrative and do not update simulated test inputs.",
+            );
+          }
+          if (permission(area) === "review") {
+            const reviewKey = key + role;
+            const review = node(
+              "button",
+              d.reviews[reviewKey]
+                ? "Review recorded (demo)"
+                : "Record review (demo)",
+            );
+            review.disabled = !!d.reviews[reviewKey];
+            review.onclick = () => {
+              if (permission(area) !== "review") return;
+              d.reviews[reviewKey] = true;
+              render();
+            };
+            p.append(review);
+          }
+          const link = node("a", "Artifact catalog and full examples");
+          link.href = "../#artifacts";
+          p.append(link);
+        }
+        if (tab === "DEV") {
+          heading("Implementation handoff");
+          para("Source: EFS-" + d.id + " · " + d.endpoint);
+          para("Status: " + d.dev);
+          const b = node("button", "Simulate implementation complete");
+          b.disabled = !d.approved || d.dev === "Implemented";
+          b.onclick = () => {
+            if (el("profile").value !== "dev" || !d.approved) return;
+            d.dev = "Implemented";
+            d.qa = "Pending";
+            render();
+          };
+          if (role === "dev") p.append(b);
+          else para("Implementation actions are available in the DEV profile.");
+          para("Requires functional approval. No source code is generated.");
+        }
+        if (tab === "QA") {
+          heading("Independent verification");
+          pre(
+            "TEST-" +
+              d.id +
+              " → AC-" +
+              d.id +
+              "\nArrange: controlled database fixture\nAct: " +
+              d.endpoint +
+              "\nAssert: HTTP " +
+              d.expected +
+              "\nAssert persistent state: " +
+              state +
+              "\nEvidence: " +
+              d.qa,
+          );
+          const b = node("button", "Simulate passing verification");
+          b.disabled = !d.approved || d.dev !== "Implemented";
+          b.onclick = () => {
+            if (
+              el("profile").value !== "qa" ||
+              !d.approved ||
+              d.dev !== "Implemented"
+            )
+              return;
+            d.qa = "Illustrative pass";
+            render();
+          };
+          if (role === "qa") p.append(b);
+          else para("Verification actions are available in the QA profile.");
+          para("Simulation only; no API or database is contacted.");
+        }
+        if (tab === "Traceability") {
+          heading("Linked artifacts");
+          const t = node("table", "");
+          for (const row of [
+            ["Artifact", "Reference"],
+            ["Requirement", "REQ-" + d.id],
+            ["Specification", "EFS-" + d.id],
+            ["Acceptance criterion", "AC-" + d.id],
+            ["Implementation", d.dev],
+            ["Test", "TEST-" + d.id],
+            ["Evidence", d.qa],
+          ]) {
+            const tr = node("tr", "");
+            row.forEach((s) => tr.append(node(t.rows.length ? "td" : "th", s)));
+            t.append(tr);
+          }
+          p.append(t);
+        }
+      }
+      const accountProfile = el("accountProfile");
+      for (const option of el("profile").options) {
+        accountProfile.add(option.cloneNode(true));
+      }
+      accountProfile.onchange = () => {
+        el("profile").value = accountProfile.value;
+        el("profile").dispatchEvent(new Event("change"));
+        el("rail").classList.remove("open");
+      };
+      el("profile").onchange = () => {
+        const role = el("profile").value;
+        page = landing[role];
+        tab = profiles[role].start;
+        el("search").value = "";
+        el("filter").value = "all";
+        window.scrollTo(0, 0);
+        render();
+      };
+      el("lang").onchange = render;
+      el("search").oninput = renderRegister;
+      el("filter").onchange = renderRegister;
+      el("openRail").onclick = () => el("rail").classList.add("open");
+      el("closeRail").onclick = () => el("rail").classList.remove("open");
+      render();
+    </script>
+  </body>
+</html>
