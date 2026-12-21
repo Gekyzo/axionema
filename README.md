@@ -1,0 +1,23 @@
+# Axionema
+
+Axionema is an early-stage AI-assisted requirements, functional specification and testing framework. Its goal is to turn stakeholder-approved behavior into traceable, executable verification against real applications.
+
+## Vision
+
+- Collaboratively define requirements and functional behavior with AI assistance.
+- Support human-readable multilingual specifications, including Spanish and English.
+- Explore machine-readable YAML requirements and functional specification (FS) artifacts for review and validation.
+- Generate behavior-driven scenarios and executable tests against real application interfaces, including API responses and relevant persistent state.
+- Provide a shared portal for product managers, product owners, customers, analysts and developers to review artifacts and track approval and verification status by module and feature.
+
+## Proposed workflow
+
+Requirements → functional specification → stakeholder approval → test design → implementation and execution → verification evidence.
+
+## Repository governance
+
+This repository is the canonical source of truth for Axionema. See [AGENTS.md](AGENTS.md) for collaboration and change-control instructions.
+
+## Status
+
+Concept and architecture exploration. Specification formats, technology stack, repository layout and execution architecture remain subject to review. No executable implementation or test suite exists yet.
