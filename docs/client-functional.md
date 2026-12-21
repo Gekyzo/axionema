@@ -1,9 +1,12 @@
 ---
 layout: default
 title: Client + Functional
+lang: en
 ---
 
 # Axionema — Client + Functional
+
+[Home](./) · **English** · [Español](es/client-functional.html)
 
 **Conceptual definition v0.1 — stakeholder-approved direction. Detailed formats and implementation decisions remain proposals.**
 

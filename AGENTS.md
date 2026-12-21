@@ -27,6 +27,7 @@ Default branch: main
 
 - Use GitHub Pages as the public documentation portal, with Jekyll and Markdown under `docs/`.
 - Develop and review documentation incrementally, page by page.
+- Maintain English documentation at the existing URLs and equivalent Spanish translations under `docs/es/`. Keep language-switching links and substantive content synchronized; preserve identifiers and approval status across languages.
 - Keep `README.md` concise and focused on the project overview.
 - Distinguish conceptual proposals from approved specifications.
 - Use this file as the authoritative working conventions; avoid duplicating it in separate instructions files.

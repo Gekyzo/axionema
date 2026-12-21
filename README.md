@@ -4,6 +4,8 @@
 
 Axionema is an early-stage AI-assisted requirements, functional specification and testing framework. Its goal is to turn stakeholder-approved behavior into traceable, executable verification against real applications.
 
+**[Documentation](https://gekyzo.github.io/axionema/) · [Documentación en español](https://gekyzo.github.io/axionema/es/) · [Interactive demo](https://gekyzo.github.io/axionema/demo/)**
+
 ## Vision
 
 - Collaboratively define requirements and functional behavior with AI assistance.
