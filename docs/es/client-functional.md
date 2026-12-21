@@ -105,13 +105,13 @@ Categorías iniciales de artefactos propuestas:
 | Artefacto | Propósito | Formato propuesto |
 |---|---|---|
 | Requisitos | Necesidades y objetivos de negocio | `.yaml` |
-| Especificaciones funcionales | Comportamiento esperado del sistema | `.fs` |
+| Especificaciones funcionales | Comportamiento esperado del sistema | `.efs` |
 | Modelo del dominio | Entidades y relaciones de negocio | `.yaml` |
 | Reglas de negocio | Restricciones e invariantes reutilizables | `.yaml` |
 | Glosario | Terminología de negocio compartida | `.yaml` |
 | Registros de aprobación | Decisiones de las partes interesadas y versiones aprobadas | Metadatos estructurados |
 
-Los esquemas y la sintaxis exactos se definirán por separado. FS podría convertirse en el lenguaje de especificación funcional propio de Axionema, con palabras clave multilingües de forma similar a Gherkin.
+Los esquemas y la sintaxis exactos se definirán por separado. EFS podría convertirse en el lenguaje de especificación funcional propio de Axionema, con palabras clave multilingües de forma similar a Gherkin.
 
 ## 6. Ciclo de vida funcional
 
@@ -185,7 +185,7 @@ Una especificación funcional está lista para publicarse cuando se han identifi
 
 | Decisión | Propuesta inicial |
 |---|---|
-| Lenguaje de especificación funcional | Lenguaje FS multilingüe específico |
+| Lenguaje de especificación funcional | Lenguaje EFS multilingüe específico |
 | Formato de requisitos | YAML |
 | Jerarquía funcional | Proyecto → Módulo → Funcionalidad → Caso de uso → Escenario |
 | Arquitectura de IA | Múltiples capacidades especializadas que comparten conocimiento funcional |
@@ -195,3 +195,22 @@ Una especificación funcional está lista para publicarse cuando se han identifi
 | Integración de segmentos | Contratos funcionales compartidos y versionados |
 
 **Cliente + Funcional opera como un sistema autónomo de conocimiento funcional, no simplemente como la primera etapa de un proceso de desarrollo de software.** Permanece activo durante todo el ciclo de vida de la aplicación.
+
+## 12. Decisiones y artefactos
+
+EFS (Executable Functional Specification) y la extensión `.efs` sustituyen FS. Requisitos confirmados: castellano e inglés, revisión de EFS y YAML, acceso de PM, PO, clientes, analistas y desarrolladores. La gramática, esquemas YAML, FIR/TIR, compiladores, tecnologías y plan de pruebas son propuestas. La IA propone; la autoridad humana aprueba; la ejecución es determinista. QA conserva su independencia y la finalización funcional no depende de DEV ni QA.
+
+- [Requisitos](artifacts/requirements.html)
+- [Especificación funcional ejecutable (EFS)](artifacts/efs.html)
+- [Modelo del dominio](artifacts/domain.html)
+- [Reglas de negocio](artifacts/rules.html)
+- [Glosario](artifacts/glossary.html)
+- [Registros de aprobación](artifacts/approvals.html)
+- [Registro de descubrimiento](artifacts/discovery.html)
+- [Plan de pruebas](artifacts/test-plan.html)
+- [Vinculaciones técnicas](artifacts/bindings.html)
+- [Representación funcional intermedia (FIR)](artifacts/fir.html)
+- [Representación intermedia de pruebas (TIR)](artifacts/tir.html)
+- [Evidencias de ejecución](artifacts/evidence.html)
+
+[Modelo de trazabilidad](traceability.html)

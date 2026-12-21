@@ -1,0 +1,9 @@
+status: draft
+entities:
+  User:
+    fields: {email: email, status: UserStatus}
+    states: [PENDING_VERIFICATION, ACTIVE, BLOCKED]
+    transitions:
+      - {from: PENDING_VERIFICATION, to: ACTIVE, action: verifyEmail}
+actors: [visitor]
+

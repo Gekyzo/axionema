@@ -19,7 +19,7 @@ Default branch: main
 
 - Keep specifications readable by stakeholders and suitable for automated validation.
 - Preserve stable identifiers and explicit links between requirements, behavior, acceptance criteria, tests and execution evidence.
-- Treat YAML and FS formats, multilingual syntax, tooling and execution architecture as proposals until approved.
+- Use EFS (Executable Functional Specification), extension `.efs`, replacing FS. Support Spanish and English and stakeholder review of EFS and YAML. Treat exact YAML schemas, EFS grammar, tooling and execution architecture as proposals until approved.
 - Prefer verification against real application behavior, including API outputs and relevant persistent state, where appropriate.
 - Do not claim tests passed without execution evidence. Record any validation that could not be performed.
 

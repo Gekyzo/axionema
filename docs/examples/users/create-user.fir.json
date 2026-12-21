@@ -1,0 +1,23 @@
+{
+  "status": "illustrative",
+  "feature": "USR-001",
+  "source": "create-user.efs",
+  "operation": "user.create",
+  "requirements": [
+    "FR-001",
+    "FR-002",
+    "FR-003",
+    "FR-004"
+  ],
+  "invariants": [
+    {
+      "id": "INV-001",
+      "expression": "unique(User, lowercase(email))"
+    }
+  ],
+  "acceptance": [
+    "AC-001",
+    "AC-002",
+    "AC-003"
+  ]
+}

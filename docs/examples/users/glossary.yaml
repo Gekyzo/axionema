@@ -1,0 +1,6 @@
+status: draft
+concepts:
+  User: {en: User, es: Usuario}
+  PENDING_VERIFICATION: {en: Pending verification, es: Pendiente de verificación}
+  user.create: {en: Create user, es: Crear usuario}
+

@@ -14,7 +14,7 @@ Axionema is an early-stage AI-assisted requirements, functional specification an
 
 - Collaboratively define requirements and functional behavior with AI assistance.
 - Support human-readable multilingual specifications, including Spanish and English.
-- Explore machine-readable YAML requirements and functional specification (FS) artifacts for review and validation.
+- Explore machine-readable YAML requirements and Executable Functional Specification (EFS) artifacts for review and validation.
 - Generate behavior-driven scenarios and executable tests against real application interfaces, including API responses and relevant persistent state.
 - Provide a shared portal for product managers, product owners, customers, analysts and developers to review artifacts and track approval and verification status by module and feature.
 
