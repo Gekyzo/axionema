@@ -12,6 +12,12 @@ Axionema is an early-stage AI-assisted requirements, functional specification an
 - Generate behavior-driven scenarios and executable tests against real application interfaces, including API responses and relevant persistent state.
 - Provide a shared portal for product managers, product owners, customers, analysts and developers to review artifacts and track approval and verification status by module and feature.
 
+## Three autonomous parts
+
+![Axionema autonomous parts: Client + Functional, DEV and QA](assets/axionema-autonomous-parts.svg)
+
+The conceptual model separates functional definition, implementation and independent quality assurance, supported by a shared Axionema foundation.
+
 ## Proposed workflow
 
 Requirements → functional specification → stakeholder approval → test design → implementation and execution → verification evidence.
