@@ -261,6 +261,12 @@
       const data = [
         {
           id: "USR-01",
+          reviews: {
+            YAMLenclient: true,
+            YAMLesclient: true,
+            EFSenclient: true,
+            EFSesclient: true,
+          },
           title: "Create user",
           es: "Crear usuario",
           intent: "A unique email creates a new user.",
@@ -275,6 +281,7 @@
         },
         {
           id: "USR-02",
+          reviews: { YAMLenclient: true, YAMLesclient: true },
           title: "Reject duplicate email",
           es: "Rechazar correo duplicado",
           intent: "An existing email must not create another user.",
@@ -289,6 +296,7 @@
         },
         {
           id: "USR-03",
+          needsInput: true,
           title: "Deactivate user",
           es: "Desactivar usuario",
           intent: "An active user can be deactivated.",
@@ -382,7 +390,7 @@
           pm: "read",
         },
         Documents: {
-          client: "read",
+          client: "review",
           functional: "edit",
           po: "read",
           dev: "read",
@@ -514,10 +522,12 @@
         d.reviews = {};
       }
       let page = "Requirements";
+      let collectionItem = null;
       const links = document.querySelectorAll("#menu button");
       for (const link of links)
         link.onclick = () => {
           if (!permission(link.dataset.page)) return;
+          collectionItem = null;
           page = link.dataset.page;
           el("rail").classList.remove("open");
           render();
@@ -585,6 +595,38 @@
           es: "Identifica las funcionalidades que podrían retrasar la entrega y comprueba si están pendientes de aprobación, implementación o verificación independiente.",
         },
       };
+      const clientTasks = {
+        Documents: {
+          label: "Documents to validate",
+          es: "Documentos por validar",
+          pending: (d, lang) => !d.reviews?.["YAML" + lang + "client"],
+        },
+        Scenarios: {
+          label: "Test scenarios to validate",
+          es: "Escenarios de prueba por validar",
+          pending: (d, lang) => !d.reviews?.["EFS" + lang + "client"],
+        },
+        Requests: {
+          label: "Requests needing your input",
+          es: "Solicitudes que requieren tu respuesta",
+          pending: (d) => d.needsInput,
+        },
+      };
+      function renderClientTasks(lang) {
+        const cards = Object.entries(clientTasks).map(([name, task]) => {
+          const count = data.filter((d) => task.pending(d, lang)).length;
+          const card = node("button", "");
+          card.className = "client-task";
+          card.append(
+            node("span", lang === "es" ? task.es : task.label),
+            node("strong", count),
+          );
+          card.onclick = () =>
+            document.querySelector('[data-page="' + name + '"]').click();
+          return card;
+        });
+        document.querySelector(".summary").replaceChildren(...cards);
+      }
       function renderPage(es) {
         if (!permission(page)) page = landing[el("profile").value];
         const findings = data.filter((d) => d.qa === "Pending");
@@ -609,6 +651,24 @@
         list.hidden = home;
         list.replaceChildren();
         if (home) return;
+        if (collectionItem) {
+          const back = node(
+            "button",
+            es ? "← Volver a la lista" : "← Back to list",
+          );
+          back.onclick = () => {
+            const id = collectionItem.id;
+            collectionItem = null;
+            render();
+            list.querySelector('[data-item="' + id + '"]').focus();
+          };
+          list.append(back);
+          if (page !== "Requests") {
+            el("detail").hidden = false;
+            el("total").textContent = data.length;
+            return;
+          }
+        }
         if (page === "Glossary") {
           for (const [term, definition] of glossary) {
             const row = node("div", "");
@@ -627,6 +687,7 @@
         el("total").textContent = items.length;
         if (!items.length) list.append(node("p", "No pending verifications."));
         for (const d of items) {
+          if (collectionItem && collectionItem !== d) continue;
           const row = node("div", "");
           const intent = es ? d.intentEs : d.intent;
           const state = es ? d.stateEs : d.state;
@@ -715,19 +776,67 @@
             Findings: ["Traceability", d.finding ?? risk],
           }[page];
           const open = node("button", d.id + " · " + (es ? d.es : d.title));
+          open.dataset.item = d.id;
           open.onclick = () => {
+            if (Object.hasOwn(clientTasks, page)) {
+              collectionItem = d;
+              selected = data.indexOf(d);
+              tab = view;
+              render();
+              const target =
+                page === "Requests" ? list.querySelector("h2") : el("detail");
+              target.focus();
+              target.scrollIntoView({ block: "nearest" });
+              return;
+            }
             tab = view;
             showDetail(data.indexOf(d));
           };
-          row.append(open, node("p", description));
-          if (page === "Requests")
-            editField(
-              row,
-              page,
-              "request",
-              request,
-              (value) => (d[requestKey] = value),
+          if (collectionItem) {
+            const title = node("h2", open.textContent);
+            title.tabIndex = -1;
+            row.append(
+              title,
+              node("p", description),
+              node("h3", "REQ-" + d.id),
+              node("p", intent),
+              node("p", "AC-" + d.id + " · " + state),
             );
+          } else {
+            row.append(open, node("p", description));
+          }
+          const client = el("profile").value === "client";
+          if (client && clientTasks[page]?.pending(d, el("lang").value)) {
+            if (page === "Requests") {
+              row.append(
+                node(
+                  "p",
+                  es
+                    ? "¿Es correcta esta solicitud? Edítala o confirma el texto actual."
+                    : "Is this request accurate? Edit it or confirm the current wording.",
+                ),
+              );
+              row.append(
+                button(
+                  es ? "Confirmar solicitud" : "Confirm request",
+                  false,
+                  () => {
+                    d.needsInput = false;
+                    render();
+                  },
+                ),
+              );
+            } else {
+              row.append(
+                badge(es ? "Pendiente de validación" : "Needs your validation"),
+              );
+            }
+          }
+          if (page === "Requests")
+            editField(row, page, "request", request, (value) => {
+              d[requestKey] = value;
+              d.needsInput = !client;
+            });
           if (page === "Findings")
             editField(
               row,
@@ -740,6 +849,7 @@
         }
       }
       function showDetail(i) {
+        collectionItem = null;
         page = "Requirements";
         selected = i;
         el("rail").classList.remove("open");
@@ -785,16 +895,7 @@
           cell.textContent = "No matching features";
         }
       }
-      function render() {
-        const role = el("profile").value,
-          profile = profiles[role];
-        if (!profile.views.includes(tab)) tab = profile.start;
-        el("accountProfile").value = role;
-        el("accountRole").textContent = el("profile").selectedOptions[0].text;
-        el("workspaceTitle").textContent = profile.title;
-        el("profileHint").textContent =
-          profile.hint + " Profile simulation only; not authentication.";
-        el("total").textContent = data.length;
+      function renderProjectMetrics(profile) {
         const metrics = [
           [
             "Client + Functional · Approved",
@@ -822,6 +923,19 @@
             return card;
           }),
         );
+      }
+      function render() {
+        const role = el("profile").value,
+          profile = profiles[role];
+        if (!profile.views.includes(tab)) tab = profile.start;
+        el("accountProfile").value = role;
+        el("accountRole").textContent = el("profile").selectedOptions[0].text;
+        el("workspaceTitle").textContent = profile.title;
+        el("profileHint").textContent =
+          profile.hint + " Profile simulation only; not authentication.";
+        el("total").textContent = data.length;
+        if (role === "client") renderClientTasks(el("lang").value);
+        else renderProjectMetrics(profile);
         renderRegister();
         const d = data[selected],
           es = el("lang").value === "es",
@@ -1077,6 +1191,7 @@
       };
       el("profile").onchange = () => {
         const role = el("profile").value;
+        collectionItem = null;
         page = landing[role];
         tab = profiles[role].start;
         el("search").value = "";

@@ -81,8 +81,8 @@ async function run() {
           await first();
           await visible("#panel textarea", id === "functional");
           await visible(
-            '#panel button:text("Record review")',
-            name === "Scenarios" && ["client", "po"].includes(id),
+            '#panel button:text("review")',
+            id === "client" || (name === "Scenarios" && id === "po"),
           );
         }
       }
@@ -95,10 +95,53 @@ async function run() {
       );
       console.log(id, pages.length, "pages and permissions passed");
     }
+    await role("client");
+    const counts = async (...values) =>
+      assert.deepEqual(
+        await p.locator(".client-task strong").allTextContents(),
+        values,
+      );
+    await counts("1", "2", "1");
+    assert.doesNotMatch(await p.innerText(".summary"), /DEV|QA/);
+    await p.locator(".client-task").first().click();
+    await p.locator("#collection > div").last().locator("button").click();
+    await click("Record review (demo)");
+    assert.equal(await p.innerText("#pageTitle"), "Documents");
+    assert.match(await p.innerText("#panel pre"), /REQ-USR-03/);
+    await visible("#requirements", false);
+    await click("← Back to list");
+    assert.equal(await p.locator("#collection > div").count(), 3);
+    await menu("Requirements");
+    await counts("0", "2", "1");
+    await p.locator(".client-task").nth(1).click();
+    await p.locator("#collection > div").nth(1).locator("button").click();
+    await click("Record review (demo)");
+    assert.equal(await p.innerText("#pageTitle"), "Scenarios");
+    assert.match(await p.innerText("#panel pre"), /EFS-USR-02/);
+    await visible("#requirements", false);
+    await click("← Back to list");
+    assert.equal(await p.locator("#collection > div").count(), 3);
+    await menu("Requirements");
+    await counts("0", "1", "1");
+    await p.selectOption("#lang", "es");
+    await counts("1", "2", "1");
+    await p.selectOption("#lang", "en");
+    await p.locator(".client-task").last().click();
+    await click("USR-03 · Deactivate user");
+    assert.equal(await p.innerText("#pageTitle"), "Requests");
+    await visible("#requirements", false);
+    assert.match(await p.innerText("#collection"), /AC-USR-03/);
+    await click("Confirm request");
+    await click("← Back to list");
+    assert.equal(await p.locator("#collection > div").count(), 3);
+    await menu("Requirements");
+    await counts("0", "1", "0");
     await role("functional");
     await first();
     await p.fill("#panel textarea", "id: REQ-USR-01\nintent: Updated");
     await click("Save draft");
+    assert.equal(await p.innerText("#pageTitle"), "Documents");
+    await menu("Requirements");
     assert.match(
       await p.innerText("#register tr:first-child"),
       /Awaiting approval.*Not started.*Pending/s,
