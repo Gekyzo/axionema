@@ -16,3 +16,7 @@ Documentation is under development. Pages will be added as their content is defi
 - [Client + Functional](client-functional.html) — conceptual definition of the functional authority segment.
 
 [Project repository](https://github.com/Gekyzo/axionema)
+
+## Interactive demo
+
+[Open the Axionema workspace prototype](demo/) — illustrative requirements, specifications, implementation and independent QA.
