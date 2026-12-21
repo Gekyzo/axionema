@@ -1,5 +1,7 @@
 # Axionema
 
+![Axionema icon](assets/axionema-icon.svg)
+
 Axionema is an early-stage AI-assisted requirements, functional specification and testing framework. Its goal is to turn stakeholder-approved behavior into traceable, executable verification against real applications.
 
 ## Vision
