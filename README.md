@@ -2,7 +2,9 @@
 
 > **Axioma + Noema** — Fundamental principles meet human thought.
 
-<img src="assets/axionema-icon.svg" alt="Axionema icon" width="100">
+<p align="center">
+  <img src="assets/axionema-icon.svg" alt="Axionema icon" width="100">
+</p>
 
 Axionema is an early-stage AI-assisted requirements, functional specification and testing framework. Its goal is to turn stakeholder-approved behavior into traceable, executable verification against real applications.
 
