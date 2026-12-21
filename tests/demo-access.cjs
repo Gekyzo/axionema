@@ -54,6 +54,14 @@ async function run() {
       assert.deepEqual(pages.sort(), [...common, ...extra].sort());
       for (const name of pages) {
         await menu(name);
+        const description = p.locator("p#pageDescription");
+        await visible("#pageDescription", true);
+        const english = await description.innerText();
+        assert.ok(english.trim());
+        await p.selectOption("#lang", "es");
+        const spanish = await description.innerText();
+        assert.ok(spanish.trim() && spanish !== english);
+        await p.selectOption("#lang", "en");
         assert.equal(await p.textContent("#pageTitle"), name);
         await visible(
           name === "Requirements" ? "#requirements" : "#collection > div",
